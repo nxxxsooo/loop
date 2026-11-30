@@ -14,7 +14,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/许可证-MIT-5eead4?style=flat-square" alt="MIT 许可证"></a>
 </p>
 
-`loop` 是持久的产品工作编排器：一次触发后，普通回复持续当前子循环，按产物就绪状态从想法推进到已验证结果。安装了 Superpowers 时，日常执行默认走 Superpowers，`loop` 隐式承接完整生命周期，不必显式点名；它的重定向模式负责跨工作流的解释与续接控制，不创建第二份持久计划。
+`loop` 是持久的产品工作编排器：一次触发后，普通回复持续当前子循环，按产物就绪状态从想法推进到已验证结果。`loop` 隐式承接完整生命周期，不必显式点名；它的重定向模式负责跨工作流的解释与续接控制，不创建第二份持久计划。
 
 在 OpenCode 中，loop 构建会把请求的终点注册为内置 `/goal`。OpenCode 的 reviewer 持续推进会话，直到可见证据表明终点已达成。重定向解释会暂停目标；停止或切换任务会清除目标。
 
@@ -93,7 +93,7 @@ npx skills@latest add nxxxsooo/deep-grill --skill deep-grill -g -y
 
 ## 规格与设计
 
-`deep-design` 负责完整的规格和设计过程。Superpowers 在可用时提供日常 TDD、调试、评审和验证方法，但不应额外创建持久计划。相关 OpenSpec change 已经活跃时，它的 artifacts 是唯一的实体 Build Contract 和任务状态；仅初始化了 OpenSpec 不会触发新 change。只有用户明确要求，或工作属于耐久、多会话、跨组件、迁移、安全、重要架构或需要长期交接的范围，才创建或使用新的 OpenSpec change。
+`deep-design` 负责完整的规格和设计过程。TDD、调试、评审和验证等专项方法可以支撑某个构建切片，但不应额外创建持久计划。相关 OpenSpec change 已经活跃时，它的 artifacts 是唯一的实体 Build Contract 和任务状态；仅初始化了 OpenSpec 不会触发新 change。只有用户明确要求，或工作属于耐久、多会话、跨组件、迁移、安全、重要架构或需要长期交接的范围，才创建或使用新的 OpenSpec change。
 
 领域、架构、前端、测试和交付等专家能力由当前子循环按需调用，用户无需管理内部路由。
 

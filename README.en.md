@@ -14,7 +14,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-5eead4?style=flat-square" alt="MIT License"></a>
 </p>
 
-`loop` is a persistent product-work orchestrator: one trigger starts a run where ordinary replies continue the active child, and artifact readiness moves the task from idea to verified result. When Superpowers is installed, it is the default method for day-to-day execution; `loop` implicitly takes the complete lifecycle without being named. Its reorientation mode explains active work and controls continuation across workflows, without creating a second durable plan.
+`loop` is a persistent product-work orchestrator: one trigger starts a run where ordinary replies continue the active child, and artifact readiness moves the task from idea to verified result. `loop` implicitly takes the complete lifecycle without being named. Its reorientation mode explains active work and controls continuation across workflows, without creating a second durable plan.
 
 In OpenCode, a loop build registers its endpoint as the built-in `/goal`. OpenCode's reviewer keeps the session going until visible evidence shows the endpoint is met. Reorientation pauses the goal; stopping or changing tasks clears it.
 
@@ -93,7 +93,7 @@ After explaining active work, loop waits for `Continue` (recommended), `Adjust n
 
 ## Specification and design
 
-`deep-design` owns the complete specification and design process. Superpowers supplies daily TDD, debugging, review, and verification methods when available, without creating a second durable plan. An active relevant OpenSpec change is the sole physical Build Contract and task state; merely having OpenSpec installed or initialized does not create one. Create or use a new change only when the user explicitly requests it or the work is durable, multi-session, cross-component, migratory, security-sensitive, architecturally consequential, or needs a maintained handoff record.
+`deep-design` owns the complete specification and design process. Focused TDD, debugging, review, or verification methods may support a build slice, without creating a second durable plan. An active relevant OpenSpec change is the sole physical Build Contract and task state; merely having OpenSpec installed or initialized does not create one. Create or use a new change only when the user explicitly requests it or the work is durable, multi-session, cross-component, migratory, security-sensitive, architecturally consequential, or needs a maintained handoff record.
 
 The active child calls domain, architecture, frontend, testing, and delivery specialists as needed; the user does not manage internal routing.
 

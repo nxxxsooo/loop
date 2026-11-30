@@ -244,7 +244,7 @@ def main() -> int:
             "Choose the subagent and model tier by the client's or user's own routing rules.",
             "Ask through the client's native question tool, or in concise prose when none is available or the user prefers it.",
             "When an active relevant OpenSpec change exists, it remains the sole task state.",
-            "Superpowers TDD, debugging, review, and verification skills may be used as focused implementation methods when available, but they must not create a duplicate plan or replace OpenSpec task state.",
+            "Focused TDD, debugging, review, or verification methods may support a slice, but they must not create a duplicate plan or replace OpenSpec task state.",
             "Changes:",
             "Remaining risks:",
             "## Execute UI Contracts",
