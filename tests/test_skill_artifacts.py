@@ -32,7 +32,9 @@ class SkillArtifactTests(unittest.TestCase):
         by_name = {item["name"]: item["text"] for item in snippets}
         for target in ("references/gsap-utils.md", "references/react-bits.md", "references/shadcn.md"):
             self.assertIn(f"]({target})", by_name["deep design"])
-        self.assertIn("Default to `worker-sol`", by_name["deep build"])
+        self.assertIn("the client's or user's own routing rules", by_name["deep build"])
+        for worker in ("worker-sol", "worker-astra", "worker-ds", "worker-muse"):
+            self.assertNotIn(worker, by_name["deep build"])
         self.assertIn("](../deep-design/SKILL.md#on-demand-component-and-motion-guidance)", by_name["deep build"])
         self.assertIn("](../deep-design/references/shadcn.md)", by_name["deep build"])
 

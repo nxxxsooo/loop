@@ -89,7 +89,7 @@ After explaining active work, loop waits for `Continue` (recommended), `Adjust n
 
 ## Native questions
 
-`deep-grill` and `deep-design` use the active client's native question interface for material user-owned decisions when it is callable. When it is unavailable in the current mode, unsupported by the client, or you explicitly choose prose, they immediately ask the same concise localized question instead. They preserve the pending decision and recommendation, then continue from an ordinary reply rather than waiting for a mode switch.
+`deep-grill` and `deep-design` use the client's native question tool for material decisions you own. If the current mode has no question tool or you prefer prose, they ask the same concise question in your language without asking you to switch modes. The pending decision and recommendation stay the same, and an ordinary reply continues the same decision tree.
 
 ## Specification and design
 

@@ -51,9 +51,10 @@ def main() -> int:
     required = (
         "discovery mode",
         "audit mode",
-        "unavailable in the current mode",
-        "same concise localized prose question immediately",
-        "pending frontier and the recommended option",
+        "no question tool is available in the current mode, or the user prefers prose",
+        "ask the same choices immediately as concise localized numbered prose",
+        "never ask the user to switch modes just to answer",
+        "with the recommended option first and marked",
         "continue from the ordinary reply",
         "confirmed Product Brief",
         "continue in discovery mode within deep-grill",

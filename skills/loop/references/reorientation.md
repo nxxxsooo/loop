@@ -20,7 +20,7 @@ Do not advance the workflow, delegate the pending action, or invent a new route 
 
 ## Prompt Continuation
 
-When the active client's native question interface is callable (`request_user_input` or its available equivalent), invoke it with `Continue` (recommended), `Adjust next action`, and `Stop`. Otherwise, render the same localized choices in concise prose without requesting a mode switch. End every active-work explanation with that continuation prompt. Execute the pending action only after the user chooses `Continue`.
+Ask through the client's native question tool with `Continue` (recommended), `Adjust next action`, and `Stop`; when none is available, give the same localized choices in concise prose without requesting a mode switch. End every active-work explanation with that continuation prompt. Execute the pending action only after the user chooses `Continue`.
 
 `Continue` resumes the pending next action as scoped in the same workflow and child. `Adjust next action` changes only the immediate next step unless the user's adjustment invalidates the current workflow; explain the revised boundary before execution rather than treating the choice alone as `Continue`. `Stop` ends the active run cleanly and leaves the frontier paused. An unrelated ordinary reply does not lift the pause.
 

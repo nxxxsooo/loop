@@ -23,9 +23,9 @@ Use domain, architecture, research, frontend, prototype, visual-design, or other
 
 When UI structure, visual direction, or interaction design is material, use the conditional UI branch below. Backend-only work skips it. Use `impeccable` when available for interface design, redesign, review, and polish, choosing methods appropriate to the surface and user task. Deep-design owns the design process and Build Contract; impeccable supplies interface expertise, not a second lifecycle or independent approval. Planning authority does not authorize production UI edits, installation, hooks, or extra durable plans. Feed accepted interface decisions and evidence into the same Build Contract.
 
-Ask the user only for material decisions involving goals, priorities, risk tolerance, taste, or authority. Honor an explicit user preference for prose first. Otherwise use the active client's callable native question interface: `request_user_input` in Codex or its available equivalent in another client. If no native question interface is callable now, immediately ask the same localized concise prose question. Preserve the pending branch or design decision, recommend the same option, and continue from the ordinary reply. Do not repeat a successful native question call in Markdown.
+Ask the user only for material decisions involving goals, priorities, risk tolerance, taste, or authority. Ask through the client's native question tool; when none is available in the current mode, or the user prefers prose, ask the same concise localized question in prose and continue from the ordinary reply, keeping the pending decision and recommendation. Never ask the user to switch modes just to answer, and do not repeat a native question in Markdown.
 
-Do not require a particular client's planning mode solely to ask a question. Respect actual read/write restrictions; request narrowly scoped artifact permission only when needed. Reuse prior approvals and reopen only the decision invalidated by new evidence. This question precedence also governs reference, preview, and contract approval.
+Respect actual read/write restrictions; request narrowly scoped artifact permission only when needed. Reuse prior approvals and reopen only the decision invalidated by new evidence. These rules also govern reference, preview, and contract approval.
 
 ## UI Design Branch
 
@@ -60,6 +60,9 @@ Read only the relevant references below; these are bundled guidance, not standal
 | shadcn theming and customization | [shadcn customization](references/shadcn-customization.md) |
 | shadcn registry authoring and addresses | [shadcn registry](references/shadcn-registry.md) |
 | shadcn MCP setup and tools | [shadcn MCP](references/shadcn-mcp.md) |
+| shadcn chat, streaming, assistant traces and code blocks | [shadcn chat](references/shadcn-chat.md) |
+| shadcn DESIGN.md, preset selection and token mapping | [shadcn design system](references/shadcn-design-system.md) |
+| shadcn design system showcase, contrast, component states and coverage | [shadcn showcase page](references/shadcn-design-system-page.md) |
 | Bundled sources, licenses, retained resources and update boundaries | [Guidance provenance](references/component-motion-provenance.md) |
 
 When used as a standalone pasted prompt, resolve references from the installed `deep-design` directory or the repository's `skills/deep-design/`. If neither is accessible, use this minimum contract and state the evidence gap rather than inventing a reference file:

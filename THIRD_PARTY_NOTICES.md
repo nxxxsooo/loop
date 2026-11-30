@@ -11,7 +11,7 @@ Provenance and re-sync instructions live in
 ## Vendored external skill
 
 `skills/vendor/impeccable` repackages [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable)
-verbatim at `skill-v4.3.1` under Apache-2.0, with its upstream `LICENSE` and
+verbatim at `skill-v4.12.0` under Apache-2.0, with its upstream `LICENSE` and
 `NOTICE.md`. It is discoverable as a skill in the Loop bundle.
 
 ## Bundled component and motion references
@@ -25,10 +25,11 @@ and per-file SHA-256 hashes are checked from `bundle-sources.json` by
 `scripts/check-bundle.py`.
 
 The adapted [`shadcn/ui`](https://github.com/shadcn-ui/ui) skill guidance,
-rules, metadata, icons, and evaluation prompts live under `skills/deep-design/`
-and retain the upstream [MIT license](./skills/deep-design/assets/shadcn.LICENSE).
-The installed source record does not identify an exact upstream revision;
-see the [relocation notes](./skills/deep-design/references/component-motion-provenance.md).
+rules, metadata, icons, evaluation prompts, and showcase helpers live under
+`skills/deep-design/`. They are sourced from upstream commit
+`0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4` and retain the upstream
+[MIT license](./skills/deep-design/assets/shadcn.LICENSE).
+See the [relocation notes](./skills/deep-design/references/component-motion-provenance.md).
 
 ## UI workflow references
 
