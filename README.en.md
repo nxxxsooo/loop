@@ -192,6 +192,8 @@ Reload the client or start a fresh task when it has cached skill metadata.
 
 The sole maintained DG source is [`skills/deep-grill/`](./skills/deep-grill/), including its standalone READMEs, images, and checker. The standalone repository is a distribution entry point, no longer an upstream source for loop. See the [maintenance guide](./docs/standalone-deep-grill.md) for exports and independent releases. Updating DG does not require a loop release; installed snapshots still need refreshing from their chosen source. Avoid mixing both installation sources for the same skill.
 
+Before releasing, run `python3 scripts/check-leaks.py` to check tracked files for personal context. The [verification checklist](./docs/standalone-deep-grill.md#verify-and-export) explains how to add private patterns locally.
+
 ## License
 
 Loop uses the [MIT License](./LICENSE). `deep-grill` carries its own MIT license. The GSAP and shadcn references retain their upstream MIT terms; `impeccable` ships under Apache-2.0 with its upstream `NOTICE.md`. See [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).

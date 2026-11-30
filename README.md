@@ -192,6 +192,8 @@ npx skills@latest add nxxxsooo/loop --skill '*' -g -y
 
 DG 的唯一维护源码在 [`skills/deep-grill/`](./skills/deep-grill/)，包含独立仓 README、图片和校验脚本。独立仓是分发入口，不再反向作为 loop 的上游。导出和单独发布流程见 [维护说明](./docs/standalone-deep-grill.md)。DG 可以单独更新，无需同时发布整个 loop；已安装副本仍需按各自来源刷新，避免混用两个安装来源。
 
+发布前运行 `python3 scripts/check-leaks.py`，检查 Git 跟踪的文件中是否含有个人信息。[验证清单](./docs/standalone-deep-grill.md#verify-and-export)说明了如何在本地添加私有匹配规则。
+
 ## 许可证
 
 Loop 使用 [MIT License](./LICENSE)，`deep-grill` 附有自己的 MIT 许可证。GSAP 和 shadcn 参考资料保留上游 MIT 条款；`impeccable` 按 Apache-2.0 分发，并附上游 `NOTICE.md`。详见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)。

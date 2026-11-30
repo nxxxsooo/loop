@@ -27,11 +27,18 @@ python3 scripts/sync-skill-artifacts.py --write
 python3 scripts/check-bundle.py
 python3 scripts/check-readme-sync.py
 python3 skills/deep-grill/scripts/check-readme-sync.py
+python3 scripts/check-leaks.py
 python3 -m unittest discover -s tests
 python3 scripts/export-deep-grill.py
 python3 scripts/export-deep-grill.py --check
 python3 .local/exports/deep-grill/scripts/check-readme-sync.py
 ```
+
+The leak check scans tracked text files. Keep optional personal patterns in the
+untracked `.local/leak-tokens.txt` file, or select another untracked file with
+`--tokens <path>`. Write one literal per line, prefix a regular expression with
+`regex:`, and start comment lines with `#`. With no token file, only the generic
+rules run.
 
 The default export is `.local/exports/deep-grill/`. It contains the standalone
 package plus `loop-source.json`, which records canonical source and per-file

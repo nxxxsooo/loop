@@ -370,12 +370,6 @@ def main() -> int:
         ),
         failures,
     )
-    reject_fragments(
-        SKILLS / "deep-build" / "SKILL.md",
-        ("worker-sol", "worker-astra", "worker-ds", "worker-muse"),
-        failures,
-    )
-
     for name in ("loop", "deep-design", "deep-build"):
         license_path = SKILLS / name / "LICENSE"
         if license_path.is_file() and digest(license_path) != digest(ROOT / "LICENSE"):
