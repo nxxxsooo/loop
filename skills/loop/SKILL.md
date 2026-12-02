@@ -1,6 +1,6 @@
 ---
 name: loop
-description: Take product work from idea to verified result through deep-grill, deep-design, and deep-build, or pause to explain an active task. Use for end-to-end build requests ("build me…", "从想法到上线"), loop invocation, a message consisting only of `?`, explicit `$what` or `@what` reorientation, attached `what?` review annotations, or requests to explain the current frontier. Build mode continues on ordinary replies; reorientation pauses until explicit continuation. Single-stage requests and small fixes do not start build mode.
+description: 'Take product work from idea to verified result through deep-grill, deep-design and deep-build ("build me…", "从想法到上线", loop), or pause to explain the active task: a message of only `?`, `$what`/`@what`, `what?` annotations, or a request to explain the current frontier. Single-stage requests and small fixes do not start build mode.'
 ---
 
 # Loop

@@ -1,6 +1,6 @@
 ---
 name: deep-build
-description: Implement a confirmed Build Contract through small verified slices and deliver the authorized result. Use when behavior, interfaces, tasks, and must-pass scenarios are settled and implementation authority is clear. Continue across ordinary replies until delivery or a contract gap requires deep-design.
+description: "Implement a confirmed Build Contract in small verified slices and deliver the result. Use when behavior, interfaces, tasks and must-pass scenarios are settled. Continues until delivery or a contract gap sends it back to deep-design."
 ---
 
 # Deep Build

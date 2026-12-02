@@ -1,6 +1,6 @@
 ---
 name: deep-design
-description: Turn confirmed product intent into an implementation-ready Build Contract. Use for behavior, interfaces, architecture, new UI, partial or complete UI rebuilds, reference research, visual direction, preview decisions, and GSAP, React Bits, or shadcn guidance. Continue across ordinary replies until the contract is confirmed; production implementation belongs to deep-build.
+description: "Turn confirmed product intent into an implementation-ready Build Contract: behavior, interfaces, architecture, new UI or UI rebuilds, reference research, visual direction, previews, GSAP/React Bits/shadcn guidance. Continues until the contract is confirmed; implementation belongs to deep-build."
 ---
 
 # Deep Design
