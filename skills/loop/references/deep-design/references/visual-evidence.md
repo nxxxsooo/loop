@@ -16,7 +16,7 @@ Save drafts under a board-specific key when local storage is available and provi
 
 Open the artifact and verify image loading, normal-size readability, full-size images, multiple selection, comments, reload persistence and export. Source inspection alone cannot establish usability. State failed or unavailable checks.
 
-Reference selection is input to the design recommendation. Follow the question precedence in SKILL.md for remaining material choices: explicit prose preference first, otherwise a callable native interface, otherwise immediate concise prose. Do not ask users to approve the same accepted reference again.
+Reference selection is input to the design recommendation. Follow the question precedence in [Deep Design](../deep-design.md) for remaining material choices: explicit prose preference first, otherwise a callable native interface, otherwise immediate concise prose. Do not ask users to approve the same accepted reference again.
 
 ## Live visual review loop
 
@@ -32,7 +32,7 @@ Per visual question:
 4. On the next turn, read `$STATE_DIR/events` (JSON lines, cleared when a new screen is pushed) and merge it with the user's terminal reply. Terminal prose is primary; the event stream adds structured selections and can reveal hesitation in the click pattern. A missing events file means no browser interaction happened.
 5. Iterate with a new versioned file when feedback changes the current screen; advance only when the step is validated. When the conversation returns to non-visual work, push a `waiting` screen so the browser does not keep showing a resolved choice.
 
-A browser click records a selection; it does not by itself close a design decision. Follow the question precedence in SKILL.md for remaining material choices, and record accepted selections into the design recommendation or Build Contract like any other approved evidence. This loop is the verified integration the research board section allows; the export-based board remains the fallback when the environment cannot keep a server running. Stop the server with `stop-server.sh <session dir>` when the review ends; persisted screens remain as design evidence.
+A browser click records a selection; it does not by itself close a design decision. Follow the question precedence in [Deep Design](../deep-design.md) for remaining material choices, and record accepted selections into the design recommendation or Build Contract like any other approved evidence. This loop is the verified integration the research board section allows; the export-based board remains the fallback when the environment cannot keep a server running. Stop the server with `stop-server.sh <session dir>` when the review ends; persisted screens remain as design evidence.
 
 ## Motion and preview evidence
 

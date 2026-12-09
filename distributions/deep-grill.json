@@ -1,5 +1,6 @@
 {
-  "source": "skills/deep-grill",
+  "source": "skills/loop/references/deep-grill",
+  "entry": "deep-grill.md",
   "repository": "https://github.com/nxxxsooo/deep-grill",
   "baseline_commit": "dd2ce0e743aa0d2370db64edd5882d4d3ccda4b8",
   "retired_files": ["references/grilling-upstream.md", "NOTICE", "THIRD_PARTY_NOTICES.md"],

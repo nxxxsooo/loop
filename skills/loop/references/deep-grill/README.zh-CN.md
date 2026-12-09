@@ -1,58 +1,53 @@
 <p align="right">
-  <a href="./README.zh-CN.md"><img src="https://img.shields.io/badge/README-中文说明-ff5c4d?style=flat-square" alt="Read in Chinese"></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/README-English-111418?style=flat-square" alt="Read in English"></a>
 </p>
 
 <p align="center">
-  <img src="./assets/deep-grill-social-preview.png" alt="deep-grill" width="100%">
+  <img src="./assets/deep-grill-launch-cn-portrait.png" alt="deep-grill" width="560">
 </p>
 
 <h1 align="center">deep-grill</h1>
 
-<p align="center"><strong>Clarify the idea. Challenge the answer.</strong></p>
+<p align="center"><strong>澄清想法，拷问答案。</strong></p>
 
 <p align="center">
-  One evidence-driven skill for discovering what should be built and auditing what is already formed.
+  一个由证据驱动的 Skill：既能把模糊想法变成产品简报，也能审查已经成形的方案。
 </p>
 
-<p align="center">
-  <a href="#quickstart"><img src="https://img.shields.io/badge/skills.sh-nxxxsooo%2Fdeep--grill-111418" alt="Install with skills.sh"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff5c4d" alt="MIT License"></a>
-</p>
+**需要「想法 → 设计 → 实现」完整工作流？前往 [loop](https://github.com/nxxxsooo/loop)。** 本仓库只提供可独立安装、发布和更新的 DG。
 
-**Need the complete idea → design → build workflow? Go to [loop](https://github.com/nxxxsooo/loop).** This repository provides independently installable and updatable DG only.
+## 一套方法，两种模式
 
-## One method, two modes
-
-| Input | Mode | Output |
+| 输入 | 模式 | 输出 |
 | --- | --- | --- |
-| Raw idea, unclear intent, or user-owned decision tree | Discovery | Confirmed Product Brief |
-| Formed plan, design, decision, or implied approach | Audit | Verdict and revisions |
+| 原始想法、意图不清或归用户所有的决策树 | 探索模式 | 已确认的 Product Brief |
+| 已成形的方案、设计、决定或隐含做法 | 审查模式 | 结论与修订建议 |
 
-Both modes use the same branch loop: investigate facts, expose the current decision frontier, challenge provisional answers, and continue until the output is confirmed. Both are self-contained within deep-grill; no other skill is required.
+两种模式共用同一套分支循环：调查事实、暴露当前决策前沿、反驳暂定答案，并持续到产物获得确认。DG 自身包含完整方法，不依赖其他拷问 Skill。
 
-## Quickstart
+## 快速开始
 
-Install globally:
+全局安装：
 
 ```bash
 npx skills@latest add nxxxsooo/deep-grill --skill deep-grill -g -y
 ```
 
-Then say `deep grill this idea` or `deep grill this plan`. After the first invocation, ordinary replies continue the active session; you do not need to name the skill again.
+然后说 `deep grill this idea` 或 `deep grill this plan`。首次调用后，普通回复会继续当前会话，不必再次点名 Skill。
 
-In the broader [`loop`](https://github.com/nxxxsooo/loop) workflow, `deep-grill` owns idea clarification and adversarial review. A confirmed Product Brief advances automatically to `deep-design`.
+在完整的 [`loop`](https://github.com/nxxxsooo/loop) 工作流中，`deep-grill` 负责想法澄清和对抗性审查；Product Brief 确认后会自动进入 `deep-design`。
 
-## Native questions
+## 原生问题工具
 
-Deep-grill uses the client's native question tool. If the current mode has no question tool or you prefer prose, it asks the same choices in concise numbered prose in your language, keeps the recommendation, and continues from your ordinary reply without a mode switch.
+deep-grill 使用客户端的原生问题工具。当前模式没有问题工具，或你选择文字时，就用同语言的简洁编号列出相同选项，保留推荐项。普通回复即可继续，无需切换模式。
 
 ## Product Brief
 
-Discovery mode finishes with a concise, confirmed contract covering the product or offer, target user and context, problem and desired outcome, constraints, non-goals, decisions, evidence and assumptions, success scenarios, and residual risks. It does not begin design or implementation.
+探索模式最终形成一份精炼且经过确认的契约，包括产品或服务、目标用户与场景、问题与目标结果、约束、非目标、已确认决定、证据与假设、成功场景和剩余风险。它不会直接进入设计或实现。
 
-## The entire skill
+## 完整 Skill
 
-This is the full [`SKILL.md`](./SKILL.md) body you install:
+独立版的 `SKILL.md` 包含以下 [Deep Grill 契约](https://github.com/nxxxsooo/loop/blob/main/skills/loop/references/deep-grill/deep-grill.md)：
 
 <!-- deep-grill-skill-body:start -->
 > # Deep Grill
@@ -112,20 +107,20 @@ This is the full [`SKILL.md`](./SKILL.md) body you install:
 > Do not implement or otherwise act on a Product Brief or verdict until the user confirms it or separately authorizes the next phase.
 <!-- deep-grill-skill-body:end -->
 
-## Update
+## 更新
 
-Installed copies are snapshots. Update a global installation with:
+已安装副本是快照。更新全局安装：
 
 ```bash
 npx skills@latest add nxxxsooo/deep-grill --skill deep-grill -g -y
 ```
 
-This refreshes DG only. If DG was installed from the loop bundle, either keep refreshing that bundle or explicitly switch to this standalone source; do not maintain competing copies of the same skill.
+这只刷新 DG。如果 DG 原本随 loop bundle 安装，请继续刷新 bundle，或明确切换到独立仓来源，不要同时维护同名 Skill 的两份安装。
 
-## Source and maintenance
+## 源码与维护
 
-The sole maintained source is [`loop/skills/deep-grill`](https://github.com/nxxxsooo/loop/tree/main/skills/deep-grill). This repository is exported from that directory and retains independent releases; DG updates do not require a loop release. Submit source changes to loop rather than editing both repositories. See the [maintenance guide](https://github.com/nxxxsooo/loop/blob/main/docs/standalone-deep-grill.md).
+维护源码位于 [Loop 的 Deep Grill 参考目录](https://github.com/nxxxsooo/loop/tree/main/skills/loop/references/deep-grill)。独立版由该目录导出，可按自己的节奏发布。源码修改请提交到 loop。流程见 [维护说明](https://github.com/nxxxsooo/loop/blob/main/docs/standalone-deep-grill.md)。
 
-## License
+## 许可证
 
 [MIT](./LICENSE)

@@ -13,7 +13,7 @@ Locate the Product Brief and the target project's sources of truth. Confirm that
 
 The brief can be confirmed in conversation; do not require a separate document or repeat settled questions just to satisfy a template. For an existing UI, distinguish required behavior from replaceable presentation. For new UI, use confirmed tasks and states rather than inventing a legacy baseline.
 
-If root product intent is missing or contradicted, return the specific gap to `deep-grill`. Do not hide a product decision inside architecture, interface, or task design.
+If root product intent is missing or contradicted, return the specific gap to [Deep Grill](../deep-grill/deep-grill.md). Do not hide a product decision inside architecture, interface, or task design.
 
 ## Resolve The Design
 
@@ -21,7 +21,7 @@ Trace desired behavior through the relevant system boundaries. Resolve only what
 
 Use domain, architecture, research, frontend, prototype, visual-design, or other specialists only for a material unresolved design question. Feed their accepted decisions back into the Build Contract. They do not own progression or create parallel workflow state.
 
-When UI structure, visual direction, or interaction design is material, use the conditional UI branch below. Backend-only work skips it. Use `impeccable` when available for interface design, redesign, review, and polish, choosing methods appropriate to the surface and user task. Deep-design owns the design process and Build Contract; impeccable supplies interface expertise, not a second lifecycle or independent approval. Planning authority does not authorize production UI edits, installation, hooks, or extra durable plans. Feed accepted interface decisions and evidence into the same Build Contract.
+When UI structure, visual direction, or interaction design is material, use the conditional UI branch below. Backend-only work skips it. Read [Impeccable](../impeccable/impeccable.md) for interface design, redesign, review, and polish, choosing methods appropriate to the surface and user task. Resolve its references and launchers from the directory containing `impeccable.md`, as defined in Loop's single-stage routing. Deep-design owns the design process, approvals, and Build Contract. Planning authority does not authorize production UI edits, installation, hooks, or extra durable plans. Feed accepted interface decisions and evidence into the same Build Contract.
 
 Ask the user only for material decisions involving goals, priorities, risk tolerance, taste, or authority. Ask through the client's native question tool; when none is available in the current mode, or the user prefers prose, ask the same concise localized question in prose and continue from the ordinary reply, keeping the pending decision and recommendation. Never ask the user to switch modes just to answer, and do not repeat a native question in Markdown.
 
@@ -65,7 +65,7 @@ Read only the relevant references below; these are bundled guidance, not standal
 | shadcn design system showcase, contrast, component states and coverage | [shadcn showcase page](references/shadcn-design-system-page.md) |
 | Bundled sources, licenses, retained resources and update boundaries | [Guidance provenance](references/component-motion-provenance.md) |
 
-When used as a standalone pasted prompt, resolve references from the installed `deep-design` directory or the repository's `skills/deep-design/`. If neither is accessible, use this minimum contract and state the evidence gap rather than inventing a reference file:
+Resolve references from the directory containing `deep-design.md`. If the bundled files are inaccessible, use this minimum contract and state the evidence gap:
 
 1. Inspect tasks, affected states, technical contracts, and shared consumers. Confirm the change boundary and supported viewports. A bounded page/component can combine scope and direction approval; a full rebuild requires scope approval and a representative workflow before wider migration.
 2. Reuse or ask the research choice: product behavior, UI appearance, both, or no external research. `ui-research`, when available, supplies search and analysis methods only within that choice. No fixed reference quota or mandatory search overrides an explicit opt-out.

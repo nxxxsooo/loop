@@ -26,52 +26,40 @@ idea -> deep-grill -> Product Brief
 
 ## Install
 
-**Use this repository for the complete lifecycle. For idea discovery and adversarial review alone, use the [standalone deep-grill repository](https://github.com/nxxxsooo/deep-grill).** Both use the same DG source; the standalone distribution can be released and updated independently.
-
-One command installs all five skills: the four Loop-maintained skills plus `impeccable`, vendored from a pinned upstream commit:
+Install `loop`, the single skill in this repository. All bundled modes and references come with it:
 
 ```bash
-npx skills@latest add nxxxsooo/loop --skill '*'
+npx skills@latest add nxxxsooo/loop
 ```
 
 For a fast global install:
 
 ```bash
-npx skills@latest add nxxxsooo/loop --skill '*' -g -y
+npx skills@latest add nxxxsooo/loop -g -y
 ```
 
-For a partial install, select skills by name (for example `--skill loop --skill deep-grill`). GSAP, React Bits, and shadcn guidance comes with `deep-design`; it does not appear as standalone skills in the install list.
-
-Install standalone DG only:
+The [standalone deep-grill repository](https://github.com/nxxxsooo/deep-grill) distributes idea discovery and adversarial review independently from the same source:
 
 ```bash
 npx skills@latest add nxxxsooo/deep-grill --skill deep-grill -g -y
 ```
 
-Describe the idea directly or explicitly use `$loop` to begin the product lifecycle:
+Ask to take an idea through design and implementation, or explicitly use `$loop` to begin the product lifecycle:
 
 > Use $loop to take this idea through design and build.
 
-Ordinary replies continue the active child. You may also invoke any `deep-*` skill directly for isolated work; direct use completes that work but does not automatically start the complete lifecycle.
+Ordinary replies continue the active mode. For a single stage, ask directly, for example “Grill me on this plan” or “Implement this confirmed Build Contract.” Loop follows that mode through its endpoint without starting the full lifecycle or setting a native goal.
 
-## What's in the bundle
+## Loop and its bundled modes
 
-Loop-owned skills (maintained here, under `skills/`):
+[Loop](./skills/loop/SKILL.md) coordinates the product lifecycle and handles reorientation. It reads these references as needed:
 
-| Skill | Owns | Ready when |
-|---|---|---|
-| `loop` | Product lifecycle, artifact transitions, and reorientation | The endpoint is complete, or the user chooses how to continue |
-| [`deep-grill`](https://github.com/nxxxsooo/deep-grill) | Idea discovery and adversarial audit; independently installable and updatable | Product Brief or audit verdict is confirmed |
-| `deep-design` | Product specification and implementation design | Build Contract is confirmed |
-| `deep-build` | Implementation, verification, and authorized delivery | Must-pass scenarios succeed |
+- [Deep Grill](./skills/loop/references/deep-grill/deep-grill.md) clarifies ideas and pressure-tests plans until the Product Brief or audit verdict is confirmed.
+- [Deep Design](./skills/loop/references/deep-design/deep-design.md) turns product intent into a confirmed Build Contract. Its [reference index](./skills/loop/references/deep-design/deep-design.md#on-demand-component-and-motion-guidance) includes eight official GSAP topics from `greensock/gsap-skills`, plus React Bits and shadcn guidance.
+- [Deep Build](./skills/loop/references/deep-build/deep-build.md) implements and verifies a confirmed Build Contract.
+- [Impeccable](./skills/loop/references/impeccable/impeccable.md), bundled verbatim from `pbakaus/impeccable`, supplies interface design, critique, audit, animation, and polish.
 
-Vendored external skill (`skills/vendor/`, verbatim upstream):
-
-| Skill | Upstream | Role |
-|---|---|---|
-| `impeccable` | `pbakaus/impeccable` | Interface design, redesign, review, and polish |
-
-The [deep-design reference index](./skills/deep-design/SKILL.md#on-demand-component-and-motion-guidance) includes eight official GSAP topics from `greensock/gsap-skills` plus React Bits and shadcn guidance. Upstream commits and file hashes for `impeccable` and the GSAP references and licenses are recorded in [`bundle-sources.json`](./bundle-sources.json) and checked by `scripts/check-bundle.py`.
+[`bundle-sources.json`](./bundle-sources.json) records upstream commits and file hashes for Impeccable and the GSAP guidance and licenses. `scripts/check-bundle.py` verifies them.
 
 ## `?` and `$what`: explain, then continue
 
@@ -107,7 +95,7 @@ Use independently installed `ui-research` when available for research methods. R
 
 All decisions feed one Build Contract. `deep-build` owns real pages, browser interactions, and screenshot verification; broad rebuilds review a representative end-to-end slice before migrating the rest. Preview revisions do not count as approval, and component research does not authorize installation.
 
-See the [UI workflow](skills/deep-design/references/ui-design-workflow.md) and [visual evidence](skills/deep-design/references/visual-evidence.md) methods.
+See the [UI workflow](skills/loop/references/deep-design/references/ui-design-workflow.md) and [visual evidence](skills/loop/references/deep-design/references/visual-evidence.md) methods.
 
 ## The complete loop contract
 
@@ -120,11 +108,20 @@ This excerpt stays in exact sync with [`skills/loop/SKILL.md`](./skills/loop/SKI
 >
 > Use **build mode** for end-to-end product work as defined below. Use **reorientation mode** for an entire trimmed `?` message, explicit `$what` or `@what` invocation, an explicit request for loop's reorientation mode, attached reorientation instructions, or a request to re-orient after not understanding the current update. An ordinary question merely containing `?` does not trigger it.
 >
-> Reorientation takes precedence over automatic progression, including inside an active child or a non-product workflow. Read [Reorientation and continuation](references/reorientation.md) before responding, especially for attached review feedback with `what?` annotations. Explain those passages first, pause the pending action, and wait for an explicit continuation choice. This mode neither starts a product build loop nor replaces the current workflow or its state.
+> Reorientation takes precedence over automatic progression, including inside an active child or a non-product workflow. Read `references/reorientation.md` before responding, especially for attached review feedback with `what?` annotations. Explain those passages first, pause the pending action, and wait for an explicit continuation choice. This mode neither starts a product build loop nor replaces the current workflow or its state.
+>
+> ## Single-Stage Mode
+>
+> For a request limited to one stage, including a named mode, read the matching reference and follow it through its own endpoint. Use the requested deliverable to distinguish Build Contract and UI planning from direct frontend work. Keep ordinary replies in that mode while its work is active. Start no persistent build loop and set no native goal for single-stage work.
+>
+> - `references/deep-grill/deep-grill.md`: grill me, clarify an idea, finish a Product Brief, or pressure-test or audit a plan or decision.
+> - `references/deep-design/deep-design.md`: design or refine a Build Contract, plan new UI or a UI rebuild, or answer a GSAP, React Bits, or shadcn question.
+> - `references/deep-build/deep-build.md`: implement and verify a confirmed Build Contract.
+> - `references/impeccable/impeccable.md`: design, redesign, critique, audit, polish, or animate a frontend directly outside the product lifecycle. Resolve its links, playbooks, and launcher relative to `references/impeccable/` in this skill. In the upstream instructions, use `impeccable.md` as the entry document and its sibling `scripts/impeccable` (or `scripts/impeccable.cmd` on Windows) for commands shown with the original install path. Keep the working directory at the target project.
 >
 > ## Build Mode
 >
-> Own progression, not the child methods. Route the active product task through three artifact contracts:
+> Own progression. Follow the bundled child methods to route the active product task through three artifact contracts:
 >
 > ```text
 > deep-grill -> confirmed Product Brief
@@ -140,12 +137,11 @@ This excerpt stays in exact sync with [`skills/loop/SKILL.md`](./skills/loop/SKI
 >
 > ## Route By Artifact Readiness
 >
-> - Use `deep-grill` when no confirmed Product Brief exists, when root product intent is unresolved, or when the requested endpoint is an isolated adversarial audit. Discovery mode produces the Product Brief; audit mode may finish without advancing when an audit is the whole request.
-> - Use `deep-design` when the Product Brief is confirmed but no confirmed Build Contract exists.
-> - Use `deep-build` when the Build Contract is confirmed and implementation is authorized.
+> - Read `references/deep-grill/deep-grill.md` and follow it when no confirmed Product Brief exists or root product intent is unresolved. Discovery mode produces the Product Brief; audit mode may finish without advancing when an audit is the whole request.
+> - Read `references/deep-design/deep-design.md` and follow it when the Product Brief is confirmed but no confirmed Build Contract exists.
+> - Read `references/deep-build/deep-build.md` and follow it when the Build Contract is confirmed and implementation is authorized.
 > - Resume the same child when its contract is incomplete, even after a mode switch, clarification, or ordinary user answer.
 > - Return an invalidated artifact to the child that produces it. A root product contradiction returns to `deep-grill`; a material behavior, interface, task, or verification gap returns to `deep-design`.
-> - Honor a direct invocation of a child skill. Direct use does not require `loop`, but it also does not activate the persistent loop unless the user invokes `loop` or asks for end-to-end work as defined above.
 >
 > The active child selects any domain, architecture, research, interface, visual-design, testing, deployment, or other specialist it needs. The user does not manage internal routing.
 >
@@ -168,29 +164,33 @@ This excerpt stays in exact sync with [`skills/loop/SKILL.md`](./skills/loop/SKI
 > - Pause the goal before a reorientation explanation and resume it only when the user chooses Continue.
 > - Clear the goal when the user stops, changes tasks, or changes the endpoint; set a new one if the new endpoint still spans stages.
 >
-> Never imitate a child contract inside `loop`. Delegate the work, accept its artifact only when its readiness rules are met, and reroute from evidence. Stop when the requested endpoint is complete, the user stops or changes tasks, progress requires new authority, or remaining work has diminishing returns.
+> Follow the active reference, accept its artifact only when its readiness rules are met, and reroute from evidence. Stop when the requested endpoint is complete, the user stops or changes tasks, progress requires new authority, or remaining work has diminishing returns.
 <!-- loop-skill-body:end -->
 
 ## Raycast
 
-Import [`skills/loop/assets/raycast-snippets.json`](./skills/loop/assets/raycast-snippets.json) to use `loop ;lp`, `deep grill ;dg`, `deep design ;dd`, `deep build ;db`, and `loop reorient ;wt`. The bundle-refresh command below updates installed skills and this JSON file, not entries already imported into Raycast; update those five entries in place, replacing the former standalone reorientation entry to avoid duplicates.
+Import [`skills/loop/assets/raycast-snippets.json`](./skills/loop/assets/raycast-snippets.json) to use `loop ;lp`, `deep grill ;dg`, `deep design ;dd`, `deep build ;db`, and `loop reorient ;wt`. The three `deep-*` snippets ask Loop to read the corresponding bundled reference. Update existing Raycast entries in place after refreshing Loop.
 
 ## Update
 
-Installed copies are snapshots: refresh the bundle to pick up changes to the skills, bundled references, and vendored `impeccable`:
+Re-add `loop` after a release to refresh the skill and all its references:
 
 ```bash
-# After each release, refresh the whole bundle
-npx skills@latest add nxxxsooo/loop --skill '*' -g -y
+npx skills@latest add nxxxsooo/loop -g -y
 ```
 
-`update loop` follows only the existing lock record for `loop`; it does not refresh sibling bundle skills. Use the bundle `add` command after every release instead. It does not remove old entries: after confirming the replacement references are present, remove old standalone `gsap-*`, `react-bits`, and `shadcn` entries if you no longer want to expose them. Reorientation now lives in `loop`; the old standalone `what` entry can also be removed.
+If you installed the old five-skill bundle, remove its four former standalone entries and re-add `loop`. The commands below apply to a global install; omit `-g` from both for a project install.
+
+```bash
+npx skills@latest remove deep-grill deep-design deep-build impeccable -g
+npx skills@latest add nxxxsooo/loop -g -y
+```
 
 Reload the client or start a fresh task when it has cached skill metadata.
 
 ## Maintenance and independent releases
 
-The sole maintained DG source is [`skills/deep-grill/`](./skills/deep-grill/), including its standalone READMEs, images, and checker. The standalone repository is a distribution entry point, no longer an upstream source for loop. See the [maintenance guide](./docs/standalone-deep-grill.md) for exports and independent releases. Updating DG does not require a loop release; installed snapshots still need refreshing from their chosen source. Avoid mixing both installation sources for the same skill.
+The maintained DG source is [`skills/loop/references/deep-grill/`](./skills/loop/references/deep-grill/), including its standalone READMEs, images, and checker. See the [maintenance guide](./docs/standalone-deep-grill.md) for exports and independent releases.
 
 Before releasing, run `python3 scripts/check-leaks.py` to check tracked files for personal context. The [verification checklist](./docs/standalone-deep-grill.md#verify-and-export) explains how to add private patterns locally.
 

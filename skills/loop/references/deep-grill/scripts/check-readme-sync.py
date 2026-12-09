@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify the public deep-grill contract and embedded README excerpts."""
 
+import argparse
 from pathlib import Path
 import sys
 
@@ -43,12 +44,17 @@ def readme_excerpt(path: Path) -> str:
 
 
 def main() -> int:
-    skill_path = ROOT / "SKILL.md"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--entry", default="SKILL.md", help="entry filename in the package root")
+    args = parser.parse_args()
+    skill_path = ROOT / args.entry
     skill_text = skill_path.read_text(encoding="utf-8")
     expected = skill_body(skill_path)
     failures = []
 
     required = (
+        "name: deep-grill",
+        "description: ",
         "discovery mode",
         "audit mode",
         "no question tool is available in the current mode, or the user prefers prose",
@@ -95,9 +101,9 @@ def main() -> int:
             continue
 
         if actual != expected:
-            failures.append(f"{path}: embedded skill body differs from SKILL.md")
+            failures.append(f"{path}: embedded skill body differs from {args.entry}")
         text = path.read_text(encoding="utf-8")
-        for link in ("https://github.com/nxxxsooo/loop", "https://github.com/nxxxsooo/loop/tree/main/skills/deep-grill"):
+        for link in ("https://github.com/nxxxsooo/loop", "https://github.com/nxxxsooo/loop/tree/main/skills/loop/references/deep-grill"):
             if link not in text:
                 failures.append(f"{path}: missing loop/source entry point {link}")
 

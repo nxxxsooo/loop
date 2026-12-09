@@ -1,6 +1,6 @@
 interface:
   display_name: "Loop"
-  short_description: "Build ideas end to end, or pause and explain active work"
-  default_prompt: "Use $loop to advance this product task by artifact readiness, or use its reorientation mode to explain the current frontier and wait for my continuation choice."
+  short_description: "Build, grill, design, implement, polish UI, or reorient"
+  default_prompt: "Use $loop to advance this product task by artifact readiness, use a single bundled mode for idea review, contract design, verified implementation, or frontend craft, or use reorientation mode to explain the current frontier and wait for my continuation choice."
 policy:
   allow_implicit_invocation: true

@@ -13,14 +13,11 @@ CHECK = runpy.run_path(str(ROOT / "scripts/check-bundle.py"))
 
 
 class BundleSourceTests(unittest.TestCase):
-    def test_bundle_has_only_five_discoverable_skills(self):
+    def test_bundle_has_only_one_discoverable_skill(self):
         skills = ROOT / "skills"
         self.assertEqual(
             {path.relative_to(skills).as_posix() for path in skills.rglob("SKILL.md")},
-            {
-                "loop/SKILL.md", "deep-build/SKILL.md", "deep-design/SKILL.md",
-                "deep-grill/SKILL.md", "vendor/impeccable/SKILL.md",
-            },
+            {"loop/SKILL.md"},
         )
 
     def test_gsap_pin_checks_content_and_requires_the_license(self):
@@ -39,7 +36,7 @@ class BundleSourceTests(unittest.TestCase):
             CHECK["check_pinned_sources"](root, failures)
             self.assertEqual(failures, [])
 
-            (root / "skills/deep-design/references/gsap-core.md").write_text("changed")
+            (root / sources["gsap-core"]["local"] / "references/gsap-core.md").write_text("changed")
             del sources["gsap-core"]["files"]["assets/gsap-core.LICENSE"]
             manifest.write_text(json.dumps(sources), encoding="utf-8")
 

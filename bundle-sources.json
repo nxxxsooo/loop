@@ -4,7 +4,7 @@
     "release": null,
     "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
     "path": "skills/gsap-core",
-    "local": "skills/deep-design",
+    "local": "skills/loop/references/deep-design",
     "files": {
       "assets/gsap-core.LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
       "references/gsap-core.md": "3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3"
@@ -15,7 +15,7 @@
     "release": null,
     "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
     "path": "skills/gsap-frameworks",
-    "local": "skills/deep-design",
+    "local": "skills/loop/references/deep-design",
     "files": {
       "assets/gsap-frameworks.LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
       "references/gsap-frameworks.md": "842d9d3659ec3ddc8abbdc524708f8facf81f468ac25d0577f48c759c4fa31e6"
@@ -26,7 +26,7 @@
     "release": null,
     "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
     "path": "skills/gsap-performance",
-    "local": "skills/deep-design",
+    "local": "skills/loop/references/deep-design",
     "files": {
       "assets/gsap-performance.LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
       "references/gsap-performance.md": "cb5408d6fba707aabcbfe3320317a14c1f8fca6070074e5261047930f50d441e"
@@ -37,7 +37,7 @@
     "release": null,
     "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
     "path": "skills/gsap-plugins",
-    "local": "skills/deep-design",
+    "local": "skills/loop/references/deep-design",
     "files": {
       "assets/gsap-plugins.LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
       "references/gsap-plugins.md": "5838b856c74c07fbc9fa99b6dfd1eee34ea554c3e530c30e0d58014b707d70a4"
@@ -48,7 +48,7 @@
     "release": null,
     "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
     "path": "skills/gsap-react",
-    "local": "skills/deep-design",
+    "local": "skills/loop/references/deep-design",
     "files": {
       "assets/gsap-react.LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
       "references/gsap-react.md": "88e2a5312b45e8cc7b3c496637ff5bc9af2ae9c925b555c8b235b34cbc989d74"
@@ -59,7 +59,7 @@
     "release": null,
     "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
     "path": "skills/gsap-scrolltrigger",
-    "local": "skills/deep-design",
+    "local": "skills/loop/references/deep-design",
     "files": {
       "assets/gsap-scrolltrigger.LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
       "references/gsap-scrolltrigger.md": "9351b6666a4749c0740406ea363aaccb99a087ff45cc5e8b99a0f367facf3ef4"
@@ -70,7 +70,7 @@
     "release": null,
     "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
     "path": "skills/gsap-timeline",
-    "local": "skills/deep-design",
+    "local": "skills/loop/references/deep-design",
     "files": {
       "assets/gsap-timeline.LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
       "references/gsap-timeline.md": "1a8b0f39cc4be3ed3d834b89672e4ae2f151b901dc3450bebf10bbc45379fe02"
@@ -81,7 +81,7 @@
     "release": null,
     "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
     "path": "skills/gsap-utils",
-    "local": "skills/deep-design",
+    "local": "skills/loop/references/deep-design",
     "files": {
       "assets/gsap-utils.LICENSE": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
       "references/gsap-utils.md": "1927bcc4ea95b38203404ad5ea1d060b15c4a886c65ae53e885ff1793aabe0ba"
@@ -92,11 +92,11 @@
     "release": "skill-v4.12.0",
     "commit": "e8bb44356318379e054dc61c46b1340060945d4f",
     "path": ".claude/skills/impeccable",
-    "local": "skills/vendor/impeccable",
+    "local": "skills/loop/references/impeccable",
     "files": {
       "LICENSE": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
       "NOTICE.md": "01bf53e5d24d64e19e9e1c33b24c37cef0d314323df7bf678c6ba22d4528a115",
-      "SKILL.md": "3c07b7450a703e50861b8800319149bca13f3e285e26312e57af844dc279ed6a",
+      "impeccable.md": "3c07b7450a703e50861b8800319149bca13f3e285e26312e57af844dc279ed6a",
       "reference/adapt.md": "ea9dfb9576f5f6566d488e3f2b9b3770e974e2b4b05d6e69724898f1e16845dd",
       "reference/adapt.native.md": "acbeecbcbf6558d438ed4aec6b85027d72587bf181b8ae12d4dfbe8dce62e9a5",
       "reference/android.md": "43780abcf10ac12a569d98001ae38af2b337727a0f7ce66268246ac1d54b5d34",

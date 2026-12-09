@@ -2,13 +2,14 @@
 
 ## One source, two distribution entry points
 
-- Maintain DG only in [`skills/deep-grill/`](../skills/deep-grill/), including
+- Maintain DG only in [`skills/loop/references/deep-grill/`](../skills/loop/references/deep-grill/), including
   its bilingual READMEs, images, license, and checker.
 - [loop](https://github.com/nxxxsooo/loop) ships the complete lifecycle.
 - [deep-grill](https://github.com/nxxxsooo/deep-grill) ships DG alone and
   retains its own release cadence and existing Git history.
 - [`distributions/deep-grill.json`](../distributions/deep-grill.json) is an
-  explicit export allowlist. Add new distribution files there; do not copy
+  explicit export allowlist. It exports `deep-grill.md` as `SKILL.md`.
+  Add new distribution files there; do not copy
   private workspaces or unrelated loop skills into DG.
 - `bundle-sources.json` now covers external vendors only. Do not re-import DG
   from its distribution repository or pin owned source to its previous release.
@@ -26,7 +27,7 @@ From the loop root:
 python3 scripts/sync-skill-artifacts.py --write
 python3 scripts/check-bundle.py
 python3 scripts/check-readme-sync.py
-python3 skills/deep-grill/scripts/check-readme-sync.py
+python3 skills/loop/references/deep-grill/scripts/check-readme-sync.py --entry deep-grill.md
 python3 scripts/check-leaks.py
 python3 -m unittest discover -s tests
 python3 scripts/export-deep-grill.py
@@ -54,7 +55,7 @@ python3 scripts/export-deep-grill.py --update
 The exporter refuses unknown directories, changed exports, symlinks, and dirty
 Git checkouts. It never commits, tags, fetches, pushes, or publishes. `--check`
 never writes. Run `python3 scripts/sync-skill-artifacts.py --write` whenever
-SKILL.md changes to refresh README excerpts and Raycast snippet text. Running
+`skills/loop/SKILL.md` or `deep-grill.md` changes to refresh the generated excerpts and snippets. Running
 the same command without `--write` checks for stale generated text only.
 
 ## Prepare an independent DG release
@@ -89,10 +90,10 @@ Unique distribution-side edits are refused, not overwritten; port legitimate
 changes into canonical loop source before exporting again. A newly generated
 dirty checkout must be reviewed and committed before another update.
 
-Users who installed DG from loop should either refresh the loop bundle or
-explicitly switch the DG installation source. Both sources install the same
-skill identifier, not two cooperating copies. A standalone update does not
-retroactively modify an already-installed loop snapshot.
+Users migrating from the old Loop bundle can remove the old `deep-grill` entry
+and re-add `loop` to get the bundled reference. Install from the standalone
+repository for a separate `deep-grill` entry and release cadence. Refresh
+`loop` separately to update its bundled copy.
 
 ## Current skill boundaries
 

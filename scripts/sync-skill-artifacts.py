@@ -9,11 +9,20 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SNIPPETS = {"loop": "loop", "deep grill": "deep-grill", "deep design": "deep-design", "deep build": "deep-build", "loop reorient": None}
+LOOP = ROOT / "skills/loop"
+GRILL = LOOP / "references/deep-grill"
+ENTRIES = {"loop": LOOP / "SKILL.md", "deep-grill": GRILL / "deep-grill.md"}
+SNIPPETS = {
+    "loop": None,
+    "deep grill": "deep-grill",
+    "deep design": "deep-design",
+    "deep build": "deep-build",
+    "loop reorient": None,
+}
 
 
 def body(name: str) -> str:
-    text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+    text = ENTRIES[name].read_text(encoding="utf-8")
     parts = text.split("---", 2)
     if len(parts) != 3 or parts[0]:
         raise ValueError(f"{name}: invalid frontmatter")
@@ -21,9 +30,11 @@ def body(name: str) -> str:
 
 
 def snippet_text(name: str) -> str:
-    skill = SNIPPETS[name]
-    if skill is not None:
-        return body(skill)
+    if name == "loop":
+        return body(name)
+    mode = SNIPPETS[name]
+    if mode is not None:
+        return f"Use loop's {mode} mode for this request. Read references/{mode}/{mode}.md from the Loop skill and follow it through its single-stage endpoint."
     # Accepted standalone prompt, hand-written from loop's reorientation protocol.
     return (ROOT / "scripts/loop-reorient.txt").read_text(encoding="utf-8").strip()
 
@@ -31,22 +42,21 @@ def snippet_text(name: str) -> str:
 def outputs() -> dict[Path, str]:
     result = {}
     for name, pages in {
-        "loop": ("README.md", "README.en.md"),
-        "deep-grill": ("skills/deep-grill/README.md", "skills/deep-grill/README.zh-CN.md"),
+        "loop": (ROOT / "README.md", ROOT / "README.en.md"),
+        "deep-grill": (GRILL / "README.md", GRILL / "README.zh-CN.md"),
     }.items():
         start, end = (f"<!-- {name}-skill-body:{suffix} -->" for suffix in ("start", "end"))
         excerpt = "\n".join("> " + line if line else ">" for line in body(name).splitlines())
-        for page in pages:
-            path = ROOT / page
+        for path in pages:
             text = path.read_text(encoding="utf-8")
             if text.count(start) != 1 or text.count(end) != 1:
-                raise ValueError(f"{page}: expected one excerpt marker pair")
+                raise ValueError(f"{path}: expected one excerpt marker pair")
             pattern = re.escape(start) + r"\n.*?\n" + re.escape(end)
             rendered, count = re.subn(pattern, lambda _: f"{start}\n{excerpt}\n{end}", text, flags=re.DOTALL)
             if count != 1:
-                raise ValueError(f"{page}: invalid excerpt markers")
+                raise ValueError(f"{path}: invalid excerpt markers")
             result[path] = rendered
-    path = ROOT / "skills/loop/assets/raycast-snippets.json"
+    path = LOOP / "assets/raycast-snippets.json"
     snippets = json.loads(path.read_text(encoding="utf-8"))
     if [item["name"] for item in snippets] != list(SNIPPETS):
         raise ValueError("unexpected Raycast snippet names or order")

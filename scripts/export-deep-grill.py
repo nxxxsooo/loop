@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MARKER = "loop-source.json"
 OWNER = "https://github.com/nxxxsooo/loop"
 PRIVATE = {".git", ".local", ".worktrees", "__pycache__", ".DS_Store"}
+PREVIOUS_SOURCE = "skills/deep-grill"  # Source recorded by existing exports; used only to verify updates.
 
 
 def relative_path(value: str) -> str:
@@ -59,14 +60,19 @@ def package(root: Path) -> tuple[dict, dict[str, tuple[bytes, int]]]:
     source = root / relative_path(config["source"])
     reject_symlinks(source)
     names = [relative_path(name) for name in config["files"]]
+    entry = relative_path(config["entry"])
     if len(set(names)) != len(names) or set(names) & set(config["retired_files"]):
         raise ValueError("duplicate or retired files in distribution manifest")
+    if "SKILL.md" not in names or entry in names:
+        raise ValueError("manifest must export its renamed entry as SKILL.md")
     for name in config["retired_files"]:
         relative_path(name)
+    source_files = {name: source / (entry if name == "SKILL.md" else name) for name in names}
+    expected = {path.relative_to(source).as_posix() for path in source_files.values()}
     actual = inventory(source)
-    if actual != set(names):
-        raise ValueError(f"canonical inventory differs from manifest: {sorted(actual ^ set(names))}")
-    payload = {name: ((source / name).read_bytes(), (source / name).stat().st_mode & 0o777) for name in names}
+    if actual != expected:
+        raise ValueError(f"canonical inventory differs from manifest: {sorted(actual ^ expected)}")
+    payload = {name: (path.read_bytes(), path.stat().st_mode & 0o777) for name, path in source_files.items()}
     marker = {"repository": OWNER, "source": config["source"], "files": description(payload)}
     payload[MARKER] = ((json.dumps(marker, indent=2, sort_keys=True) + "\n").encode(), 0o644)
     return config, payload
@@ -90,7 +96,7 @@ def verify_previous(output: Path, config: dict) -> set[str]:
     marker = output / MARKER
     if marker.is_file():
         previous = json.loads(marker.read_text(encoding="utf-8"))
-        if previous.get("repository") != OWNER or previous.get("source") != config["source"]:
+        if previous.get("repository") != OWNER or previous.get("source") not in (config["source"], PREVIOUS_SOURCE):
             raise ValueError("output belongs to another source")
         names = {relative_path(name) for name in previous["files"]}
         if inventory(output) != names | {MARKER}:

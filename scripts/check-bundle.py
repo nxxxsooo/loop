@@ -14,9 +14,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
-VENDOR = SKILLS / "vendor"
-EXPECTED = {"loop", "deep-grill", "deep-design", "deep-build"}
-VENDORED = {"impeccable"}
+LOOP = SKILLS / "loop"
+REFERENCES = LOOP / "references"
+EXPECTED = {"loop"}
+MODES = {"deep-grill", "deep-design", "deep-build", "impeccable"}
 GSAP_REFERENCES = {
     "gsap-core",
     "gsap-frameworks",
@@ -28,19 +29,17 @@ GSAP_REFERENCES = {
     "gsap-utils",
 }
 EXPECTED_IMPLICIT_INVOCATION = {
-    "loop": True,
-    "deep-grill": True,
-    "deep-design": True,
-    "deep-build": True,
+    LOOP / "agents/openai.yaml": True,
+    REFERENCES / "deep-grill/agents/openai.yaml": True,  # Standalone distribution.
 }
 EXPECTED_RAYCAST_SNIPPETS = {
-    "loop": {"keyword": ";lp", "skill": "loop"},
-    "deep grill": {"keyword": ";dg", "skill": "deep-grill"},
-    "deep design": {"keyword": ";dd", "skill": "deep-design"},
-    "deep build": {"keyword": ";db", "skill": "deep-build"},
-    "loop reorient": {"keyword": ";wt", "source": "scripts/loop-reorient.txt"},
+    "loop": ";lp",
+    "deep grill": ";dg",
+    "deep design": ";dd",
+    "deep build": ";db",
+    "loop reorient": ";wt",
 }
-BUNDLE_REFRESH = "npx skills@latest add nxxxsooo/loop --skill '*' -g -y"
+BUNDLE_REFRESH = "npx skills@latest add nxxxsooo/loop -g -y"
 BUNDLED_UPSTREAMS = (
     "greensock/gsap-skills",
     "pbakaus/impeccable",
@@ -65,15 +64,8 @@ def frontmatter_name(path: Path) -> str:
     raise ValueError(f"{path}: missing name")
 
 
-def skill_body(path: Path) -> str:
-    lines = path.read_text(encoding="utf-8").splitlines()
-    if not lines or lines[0] != "---":
-        raise ValueError(f"{path}: missing opening frontmatter delimiter")
-    try:
-        closing = lines.index("---", 1)
-    except ValueError as error:
-        raise ValueError(f"{path}: missing closing frontmatter delimiter") from error
-    return "\n".join(lines[closing + 1 :]).strip()
+def entry_path(name: str) -> Path:
+    return LOOP / "SKILL.md" if name == "loop" else REFERENCES / name / f"{name}.md"
 
 
 def require_fragments(path: Path, fragments: tuple[str, ...], failures: list[str]) -> None:
@@ -98,7 +90,7 @@ def reject_fragments(path: Path, fragments: tuple[str, ...], failures: list[str]
 
 def check_pinned_sources(root: Path, failures: list[str]) -> None:
     sources = json.loads((root / "bundle-sources.json").read_text(encoding="utf-8"))
-    expected = VENDORED | GSAP_REFERENCES
+    expected = {"impeccable"} | GSAP_REFERENCES
     if set(sources) != expected:
         failures.append(f"bundle-sources.json: expected {sorted(expected)}, got {sorted(sources)}")
 
@@ -107,7 +99,7 @@ def check_pinned_sources(root: Path, failures: list[str]) -> None:
         if not re.fullmatch(r"[0-9a-f]{40}", commit):
             failures.append(f"bundle-sources.json: {name} is not pinned to a commit")
         if name in GSAP_REFERENCES:
-            local = "skills/deep-design"
+            local = (REFERENCES / "deep-design").relative_to(ROOT).as_posix()
             files = {f"references/{name}.md", f"assets/{name}.LICENSE"}
             if (
                 source.get("source") != "https://github.com/greensock/gsap-skills"
@@ -115,8 +107,14 @@ def check_pinned_sources(root: Path, failures: list[str]) -> None:
                 or set(source["files"]) != files
             ):
                 failures.append(f"bundle-sources.json: {name} must pin its relocated reference and license")
-        elif name in VENDORED:
-            local = f"skills/vendor/{name}"
+        elif name == "impeccable":
+            local = (REFERENCES / name).relative_to(ROOT).as_posix()
+            actual = {
+                path.relative_to(root / local).as_posix()
+                for path in (root / local).rglob("*") if path.is_file()
+            }
+            if source.get("path") != ".claude/skills/impeccable" or set(source["files"]) != actual:
+                failures.append("bundle-sources.json: impeccable must pin its full relocated inventory")
         else:
             continue
         if source.get("local") != local:
@@ -132,17 +130,15 @@ def check_pinned_sources(root: Path, failures: list[str]) -> None:
 def main() -> int:
     failures: list[str] = []
     actual = {path.name for path in SKILLS.iterdir() if path.is_dir()}
-    if actual != EXPECTED | {"vendor"}:
-        failures.append(f"skill directories differ: expected {sorted(EXPECTED | {'vendor'})}, got {sorted(actual)}")
+    if actual != EXPECTED:
+        failures.append(f"skill directories differ: expected {sorted(EXPECTED)}, got {sorted(actual)}")
 
-    vendored_actual = {path.name for path in VENDOR.iterdir() if path.is_dir()} if VENDOR.is_dir() else set()
-    if vendored_actual != VENDORED:
-        failures.append(f"vendored skills differ: expected {sorted(VENDORED)}, got {sorted(vendored_actual)}")
+    modes = {path.name for path in REFERENCES.iterdir() if path.is_dir()}
+    if modes != MODES:
+        failures.append(f"bundled mode directories differ: expected {sorted(MODES)}, got {sorted(modes)}")
 
-    for name in sorted(EXPECTED):
-        folder = SKILLS / name
-        skill = folder / "SKILL.md"
-        metadata = folder / "agents" / "openai.yaml"
+    for name in sorted(EXPECTED | MODES):
+        skill = entry_path(name)
         if not skill.is_file():
             failures.append(f"{skill}: missing")
             continue
@@ -153,32 +149,16 @@ def main() -> int:
         else:
             if declared != name:
                 failures.append(f"{skill}: name {declared!r} does not match directory {name!r}")
-        if not metadata.is_file():
-            failures.append(f"{metadata}: missing")
-        if not (folder / "LICENSE").is_file():
-            failures.append(f"{folder / 'LICENSE'}: missing")
-
-    for name in sorted(VENDORED):
-        folder = VENDOR / name
-        skill = folder / "SKILL.md"
-        if not skill.is_file():
-            failures.append(f"{skill}: missing")
-            continue
-        try:
-            declared = frontmatter_name(skill)
-        except ValueError as error:
-            failures.append(str(error))
-        else:
-            if declared != name:
-                failures.append(f"{skill}: name {declared!r} does not match directory {name!r}")
-        if not (folder / "LICENSE").is_file():
-            failures.append(f"{folder / 'LICENSE'}: missing")
 
     check_pinned_sources(ROOT, failures)
-    discoverable = {path.relative_to(SKILLS).as_posix() for path in SKILLS.rglob("SKILL.md")}
-    expected_entries = {f"{name}/SKILL.md" for name in EXPECTED} | {
-        f"vendor/{name}/SKILL.md" for name in VENDORED
-    }
+    discoverable = {path.relative_to(ROOT).as_posix() for path in SKILLS.rglob("SKILL.md")}
+    if (ROOT / ".git").exists():
+        # Also catch entrypoints elsewhere in the package; omit ignored local tooling.
+        files = subprocess.check_output(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT
+        )
+        discoverable.update(path.decode() for path in files.split(b"\0") if path.split(b"/")[-1] == b"SKILL.md")
+    expected_entries = {"skills/loop/SKILL.md"}
     if discoverable != expected_entries:
         failures.append(f"unexpected bundle entrypoints: {sorted(discoverable ^ expected_entries)}")
 
@@ -186,6 +166,9 @@ def main() -> int:
         "loop": (
             "A fresh build loop starts when the user invokes `loop` for product progression",
             "## Select The Mode",
+            "## Single-Stage Mode",
+            "Start no persistent build loop and set no native goal for single-stage work.",
+            *(f"references/{name}/{name}.md" for name in sorted(MODES)),
             "## Build Mode",
             "references/reorientation.md",
             "## Set The Native Goal",
@@ -214,9 +197,8 @@ def main() -> int:
         "deep-design": (
             "confirmed Product Brief",
             "confirmed Build Contract",
-            "Use `impeccable` when available for interface design, redesign, review, and polish",
-            "Deep-design owns the design process and Build Contract",
-            "not a second lifecycle or independent approval",
+            "../impeccable/impeccable.md",
+            "Deep-design owns the design process, approvals, and Build Contract",
             "Planning authority does not authorize production UI edits",
             "Use OpenSpec As An Adapter",
             "Ask through the client's native question tool; when none is available in the current mode, or the user prefers prose",
@@ -249,7 +231,7 @@ def main() -> int:
             "Remaining risks:",
             "## Execute UI Contracts",
             "../deep-design/references/react-bits.md",
-            "../deep-design/SKILL.md#on-demand-component-and-motion-guidance",
+            "../deep-design/deep-design.md#on-demand-component-and-motion-guidance",
             "../deep-design/references/shadcn.md",
             "actual implementation screenshots",
             "before migrating remaining pages",
@@ -273,36 +255,41 @@ def main() -> int:
         failures,
     )
     for name, fragments in contracts.items():
-        require_fragments(SKILLS / name / "SKILL.md", fragments, failures)
+        require_fragments(entry_path(name), fragments, failures)
+    for metadata, allowed in EXPECTED_IMPLICIT_INVOCATION.items():
         require_fragments(
-            SKILLS / name / "agents" / "openai.yaml",
-            (
-                f"allow_implicit_invocation: {str(EXPECTED_IMPLICIT_INVOCATION[name]).lower()}",
-            ),
+            metadata,
+            (f"allow_implicit_invocation: {str(allowed).lower()}",),
             failures,
         )
 
     # Packaged methods must survive installation and work without the retired skill.
-    for name in sorted(EXPECTED):
-        entry = SKILLS / name / "SKILL.md"
+    for name in sorted(EXPECTED | MODES):
+        entry = entry_path(name)
+        if not entry.is_file():
+            continue
         description = next(
             (line for line in entry.read_text().splitlines() if line.startswith("description:")),
             "",
         )
         if description.split(":", 1)[-1].strip() in ("", ">", ">-", "|", "|-"):
             failures.append(f"{entry}: description must be a portable single-line scalar")
-        for page in (SKILLS / name).rglob("*.md"):
-            for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", page.read_text()):
-                if "://" not in target and not target.startswith("#"):
-                    if not (page.parent / target.split("#", 1)[0]).is_file():
-                        failures.append(f"{page}: broken packaged reference {target}")
+        if len(description.removeprefix("description:").strip().strip("'\"")) > 1024:
+            failures.append(f"{entry}: description exceeds 1024 characters")
+    for page in LOOP.rglob("*.md"):
+        text = re.sub(r"^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?^[ \t]*\1[ \t]*$", "", page.read_text(), flags=re.M | re.S)
+        text = re.sub(r"`[^`\n]+`", "", text)
+        for target in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)", text):
+            if "://" not in target and not target.startswith(("#", "mailto:")):
+                if not (page.parent / target.split("#", 1)[0]).is_file():
+                    failures.append(f"{page}: broken packaged reference {target}")
     require_fragments(
-        SKILLS / "deep-design" / "references" / "ui-design-workflow.md",
+        REFERENCES / "deep-design/references/ui-design-workflow.md",
         ("No animation is also a valid decision", "There is no source quota", "Build Contract"),
         failures,
     )
     require_fragments(
-        SKILLS / "deep-design" / "references" / "visual-evidence.md",
+        REFERENCES / "deep-design/references/visual-evidence.md",
         ("export", "actual", "Revision requests do not"),
         failures,
     )
@@ -344,7 +331,7 @@ def main() -> int:
             failures,
         )
     reject_fragments(
-        SKILLS / "deep-grill" / "SKILL.md",
+        entry_path("deep-grill"),
         (
             "recommend `grilling`",
             "hands that interview back to `grilling`",
@@ -358,7 +345,7 @@ def main() -> int:
         failures,
     )
     reject_fragments(
-        SKILLS / "deep-design" / "SKILL.md",
+        entry_path("deep-design"),
         (
             "mode-gated",
             "Ask the user to switch",
@@ -370,12 +357,12 @@ def main() -> int:
         ),
         failures,
     )
-    for name in ("loop", "deep-design", "deep-build"):
-        license_path = SKILLS / name / "LICENSE"
-        if license_path.is_file() and digest(license_path) != digest(ROOT / "LICENSE"):
-            failures.append(f"{license_path}: differs from repository LICENSE")
+    license_path = LOOP / "LICENSE"
+    if not license_path.is_file() or digest(license_path) != digest(ROOT / "LICENSE"):
+        failures.append(f"{license_path}: missing or differs from repository LICENSE")
 
-    raycast_path = SKILLS / "loop" / "assets" / "raycast-snippets.json"
+    raycast_path = LOOP / "assets/raycast-snippets.json"
+    sync = runpy.run_path(str(ROOT / "scripts/sync-skill-artifacts.py"))
     if not raycast_path.is_file():
         failures.append(f"{raycast_path}: missing")
     else:
@@ -400,16 +387,12 @@ def main() -> int:
                     expected = EXPECTED_RAYCAST_SNIPPETS.get(name)
                     if expected is None:
                         continue
-                    if item.get("keyword") != expected["keyword"]:
+                    if item.get("keyword") != expected:
                         failures.append(
-                            f"{raycast_path}: {name!r} keyword must be {expected['keyword']!r}"
+                            f"{raycast_path}: {name!r} keyword must be {expected!r}"
                         )
                     try:
-                        expected_text = (
-                            (ROOT / expected["source"]).read_text(encoding="utf-8").strip()
-                            if "source" in expected
-                            else skill_body(SKILLS / expected["skill"] / "SKILL.md")
-                        )
+                        expected_text = sync["snippet_text"](name)
                     except (OSError, ValueError) as error:
                         failures.append(str(error))
                     else:
@@ -426,14 +409,11 @@ def main() -> int:
     except (ValueError, OSError, KeyError) as error:
         failures.append(f"standalone DG manifest: {error}")
     check = subprocess.run(
-        [sys.executable, str(SKILLS / "deep-grill/scripts/check-readme-sync.py")],
+        [sys.executable, str(REFERENCES / "deep-grill/scripts/check-readme-sync.py"), "--entry", "deep-grill.md"],
         capture_output=True, text=True,
     )
     if check.returncode:
         failures.append(check.stderr or check.stdout)
-    if (VENDOR / "design-taste-frontend").exists():
-        failures.append("retired design-taste-frontend must not be bundled")
-
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1

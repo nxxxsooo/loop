@@ -23,18 +23,18 @@ class SkillArtifactTests(unittest.TestCase):
         self.assertEqual([item["name"] for item in snippets], list(SYNC["SNIPPETS"]))
         self.assertEqual(snippets[-1]["keyword"], ";wt")
         self.assertEqual(snippets[-1]["text"], (ROOT / "scripts/loop-reorient.txt").read_text().strip())
-        for item in snippets[:-1]:
-            skill = SYNC["SNIPPETS"][item["name"]]
-            self.assertEqual(item["text"], SYNC["body"](skill))
+        self.assertEqual(snippets[0]["text"], SYNC["body"]("loop"))
 
-    def test_design_and_build_snippets_route_to_bundled_references(self):
+    def test_single_stage_snippets_route_to_bundled_references(self):
         snippets = json.loads(SYNC["outputs"]()[ROOT / "skills/loop/assets/raycast-snippets.json"])
-        by_name = {item["name"]: item["text"] for item in snippets}
-        for target in ("references/gsap-utils.md", "references/react-bits.md", "references/shadcn.md"):
-            self.assertIn(f"]({target})", by_name["deep design"])
-        self.assertIn("the client's or user's own routing rules", by_name["deep build"])
-        self.assertIn("](../deep-design/SKILL.md#on-demand-component-and-motion-guidance)", by_name["deep build"])
-        self.assertIn("](../deep-design/references/shadcn.md)", by_name["deep build"])
+        for item in snippets[1:-1]:
+            mode = item["name"].replace(" ", "-")
+            reference = f"references/{mode}/{mode}.md"
+            with self.subTest(mode=mode):
+                self.assertIn(f"Use loop's {mode} mode", item["text"])
+                self.assertIn(reference, item["text"])
+                self.assertIn("single-stage endpoint", item["text"])
+                self.assertTrue((ROOT / "skills/loop" / reference).is_file())
 
     def test_explicit_check_mode(self):
         result = subprocess.run(

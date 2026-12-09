@@ -22,12 +22,14 @@ class ExportTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.base = Path(self.temp.name).resolve()
         self.root = self.base / "loop"
-        self.source = self.root / "skills/deep-grill"
+        self.source = self.root / "skills/loop/references/deep-grill"
+        self.entry = self.source / "deep-grill.md"
         self.source.mkdir(parents=True)
         (self.root / "distributions").mkdir()
-        (self.source / "SKILL.md").write_text("canonical skill\n")
+        self.entry.write_text("canonical skill\n")
         self.config = {
-            "source": "skills/deep-grill",
+            "source": self.source.relative_to(self.root).as_posix(),
+            "entry": self.entry.name,
             "repository": "https://github.com/nxxxsooo/deep-grill",
             "baseline_commit": "not-a-commit",
             "retired_files": ["retired.md"],
@@ -60,7 +62,7 @@ class ExportTests(unittest.TestCase):
         export(self.root, self.output, check=True)
         export(self.root, self.output, update=True)
         self.assertEqual(before, (self.output / MARKER).read_bytes())
-        self.assertEqual((self.output / "SKILL.md").read_bytes(), (self.source / "SKILL.md").read_bytes())
+        self.assertEqual((self.output / "SKILL.md").read_bytes(), self.entry.read_bytes())
 
     def test_check_never_creates_output(self):
         with self.assertRaises(ValueError):
@@ -74,7 +76,7 @@ class ExportTests(unittest.TestCase):
 
     def test_update_to_new_source(self):
         export(self.root, self.output)
-        (self.source / "SKILL.md").write_text("updated\n")
+        self.entry.write_text("updated\n")
         with self.assertRaises(ValueError):
             export(self.root, self.output, check=True)
         export(self.root, self.output, update=True)
@@ -115,8 +117,8 @@ class ExportTests(unittest.TestCase):
             export(self.root, self.output)
 
     def test_symlinks_are_rejected(self):
-        (self.source / "SKILL.md").unlink()
-        (self.source / "SKILL.md").symlink_to(self.base / "secret")
+        self.entry.unlink()
+        self.entry.symlink_to(self.base / "secret")
         with self.assertRaisesRegex(ValueError, "symlink"):
             export(self.root, self.output)
 
@@ -126,13 +128,13 @@ class ExportTests(unittest.TestCase):
             export(self.root, self.output)
 
     def test_output_cannot_overlap_source(self):
-        for output in (self.root, self.source, self.source / "export", self.root / "skills", self.root / "skills/deep-design"):
+        for output in (self.root, self.source, self.source / "export", self.root / "skills", self.source.parent / "deep-design"):
             with self.subTest(output=output), self.assertRaises(ValueError):
                 export(self.root, output)
 
     def test_type_collision_is_rejected_before_any_write(self):
         export(self.root, self.output)
-        (self.source / "SKILL.md").write_text("updated")
+        self.entry.write_text("updated")
         (self.source / "new.md").write_text("new file")
         self.config["files"].append("new.md")
         self.save_config()
@@ -142,7 +144,7 @@ class ExportTests(unittest.TestCase):
         self.assertEqual((self.output / "SKILL.md").read_text(), "canonical skill\n")
 
     def test_executable_modes_are_preserved_and_checked(self):
-        (self.source / "SKILL.md").chmod(0o755)
+        self.entry.chmod(0o755)
         export(self.root, self.output)
         self.assertEqual((self.output / "SKILL.md").stat().st_mode & 0o777, 0o755)
         (self.output / "SKILL.md").chmod(0o644)
@@ -180,9 +182,21 @@ class ExportTests(unittest.TestCase):
         self.init_git()
         self.commit()
         head = self.git("rev-parse", "HEAD")
-        (self.source / "SKILL.md").write_text("new canonical source")
+        self.entry.write_text("new canonical source")
         export(self.root, self.output, update=True)
         self.assertEqual(self.git("rev-parse", "HEAD"), head)
+
+    def test_previous_source_marker_can_update_clean_checkout(self):
+        export(self.root, self.output)
+        marker = self.output / MARKER
+        previous = json.loads(marker.read_text())
+        previous["source"] = EXPORTER["PREVIOUS_SOURCE"]
+        marker.write_text(json.dumps(previous))
+        self.init_git()
+        self.commit()
+        export(self.root, self.output, update=True)
+        self.assertEqual(json.loads(marker.read_text())["source"], self.config["source"])
+        export(self.root, self.output, check=True)
 
     def test_wrong_remote_is_rejected(self):
         export(self.root, self.output)
@@ -201,6 +215,10 @@ class RealPackageTests(unittest.TestCase):
             export(ROOT, output, check=True)
             subprocess.run([os.sys.executable, str(output / "scripts/check-readme-sync.py")], check=True, capture_output=True)
             self.assertEqual(list(output.rglob("SKILL.md")), [output / "SKILL.md"])
+            config, _ = package(ROOT)
+            entry = ROOT / config["source"] / config["entry"]
+            self.assertEqual((output / "SKILL.md").read_bytes(), entry.read_bytes())
+            self.assertRegex(entry.read_text(), r"\A---\nname: deep-grill\ndescription: .+\n---\n")
             self.assertFalse((output / "references/grilling-upstream.md").exists())
 
 

@@ -1,6 +1,6 @@
 ---
 name: loop
-description: 'Take product work from idea to verified result through deep-grill, deep-design and deep-build ("build me…", "从想法到上线", loop), or pause to explain the active task: a message of only `?`, `$what`/`@what`, `what?` annotations, or a request to explain the current frontier. Single-stage requests and small fixes do not start build mode.'
+description: 'Take product work from idea to verified result ("build me…", "从想法到上线", loop), or use one mode: deep-grill to grill me, pressure-test or audit an idea or plan; deep-design for a Build Contract, new UI, UI rebuilds, or GSAP/React Bits/shadcn guidance; deep-build to implement a confirmed Build Contract; impeccable to design, redesign, critique, audit, polish or animate a frontend. Pause and explain active work with a message of only `?`, `$what`/`@what`, `what?` annotations, or a request to explain the current frontier.'
 ---
 
 # Loop
@@ -9,11 +9,20 @@ description: 'Take product work from idea to verified result through deep-grill,
 
 Use **build mode** for end-to-end product work as defined below. Use **reorientation mode** for an entire trimmed `?` message, explicit `$what` or `@what` invocation, an explicit request for loop's reorientation mode, attached reorientation instructions, or a request to re-orient after not understanding the current update. An ordinary question merely containing `?` does not trigger it.
 
-Reorientation takes precedence over automatic progression, including inside an active child or a non-product workflow. Read [Reorientation and continuation](references/reorientation.md) before responding, especially for attached review feedback with `what?` annotations. Explain those passages first, pause the pending action, and wait for an explicit continuation choice. This mode neither starts a product build loop nor replaces the current workflow or its state.
+Reorientation takes precedence over automatic progression, including inside an active child or a non-product workflow. Read `references/reorientation.md` before responding, especially for attached review feedback with `what?` annotations. Explain those passages first, pause the pending action, and wait for an explicit continuation choice. This mode neither starts a product build loop nor replaces the current workflow or its state.
+
+## Single-Stage Mode
+
+For a request limited to one stage, including a named mode, read the matching reference and follow it through its own endpoint. Use the requested deliverable to distinguish Build Contract and UI planning from direct frontend work. Keep ordinary replies in that mode while its work is active. Start no persistent build loop and set no native goal for single-stage work.
+
+- `references/deep-grill/deep-grill.md`: grill me, clarify an idea, finish a Product Brief, or pressure-test or audit a plan or decision.
+- `references/deep-design/deep-design.md`: design or refine a Build Contract, plan new UI or a UI rebuild, or answer a GSAP, React Bits, or shadcn question.
+- `references/deep-build/deep-build.md`: implement and verify a confirmed Build Contract.
+- `references/impeccable/impeccable.md`: design, redesign, critique, audit, polish, or animate a frontend directly outside the product lifecycle. Resolve its links, playbooks, and launcher relative to `references/impeccable/` in this skill. In the upstream instructions, use `impeccable.md` as the entry document and its sibling `scripts/impeccable` (or `scripts/impeccable.cmd` on Windows) for commands shown with the original install path. Keep the working directory at the target project.
 
 ## Build Mode
 
-Own progression, not the child methods. Route the active product task through three artifact contracts:
+Own progression. Follow the bundled child methods to route the active product task through three artifact contracts:
 
 ```text
 deep-grill -> confirmed Product Brief
@@ -29,12 +38,11 @@ Resume the current child while its output contract is incomplete. When its artif
 
 ## Route By Artifact Readiness
 
-- Use `deep-grill` when no confirmed Product Brief exists, when root product intent is unresolved, or when the requested endpoint is an isolated adversarial audit. Discovery mode produces the Product Brief; audit mode may finish without advancing when an audit is the whole request.
-- Use `deep-design` when the Product Brief is confirmed but no confirmed Build Contract exists.
-- Use `deep-build` when the Build Contract is confirmed and implementation is authorized.
+- Read `references/deep-grill/deep-grill.md` and follow it when no confirmed Product Brief exists or root product intent is unresolved. Discovery mode produces the Product Brief; audit mode may finish without advancing when an audit is the whole request.
+- Read `references/deep-design/deep-design.md` and follow it when the Product Brief is confirmed but no confirmed Build Contract exists.
+- Read `references/deep-build/deep-build.md` and follow it when the Build Contract is confirmed and implementation is authorized.
 - Resume the same child when its contract is incomplete, even after a mode switch, clarification, or ordinary user answer.
 - Return an invalidated artifact to the child that produces it. A root product contradiction returns to `deep-grill`; a material behavior, interface, task, or verification gap returns to `deep-design`.
-- Honor a direct invocation of a child skill. Direct use does not require `loop`, but it also does not activate the persistent loop unless the user invokes `loop` or asks for end-to-end work as defined above.
 
 The active child selects any domain, architecture, research, interface, visual-design, testing, deployment, or other specialist it needs. The user does not manage internal routing.
 
@@ -57,4 +65,4 @@ Write the objective in the user's language, under 4000 characters: the endpoint,
 - Pause the goal before a reorientation explanation and resume it only when the user chooses Continue.
 - Clear the goal when the user stops, changes tasks, or changes the endpoint; set a new one if the new endpoint still spans stages.
 
-Never imitate a child contract inside `loop`. Delegate the work, accept its artifact only when its readiness rules are met, and reroute from evidence. Stop when the requested endpoint is complete, the user stops or changes tasks, progress requires new authority, or remaining work has diminishing returns.
+Follow the active reference, accept its artifact only when its readiness rules are met, and reroute from evidence. Stop when the requested endpoint is complete, the user stops or changes tasks, progress requires new authority, or remaining work has diminishing returns.

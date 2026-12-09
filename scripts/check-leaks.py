@@ -23,7 +23,7 @@ ALLOWED_EMAILS = {
     "git@github.com",  # GitHub SSH username and host in the exporter.
     "you@company.com",  # Form placeholder in the design reference.
 }
-UPSTREAM_RECORDS = "skills/deep-design/assets/component-motion-installation-records.json"
+UPSTREAM_RECORDS = "skills/loop/references/deep-design/assets/component-motion-installation-records.json"
 
 
 def token_rules(root, tracked, tokens_path):
